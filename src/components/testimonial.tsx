@@ -8,9 +8,17 @@ type Testimonial = {
   rating?: number;
 };
 
-// Add genuine customer reviews here when available.
-const TESTIMONIALS: Testimonial[] = [];
 
+const TESTIMONIALS: Testimonial[] = [
+  {
+    quote:
+      "Your reliability and consistent support have made working with you a great experience. Thank you for always delivering.",
+    name: "Ayelabola Furniture",
+    role: "Furniture Business Owner",
+    area: "Lagos",
+    rating: 5,
+  },
+];
 function Stars({ rating }: { rating: number }) {
   return (
     <div
