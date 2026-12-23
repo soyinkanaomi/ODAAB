@@ -130,7 +130,6 @@ export default function ServiceQuote() {
       className="scroll-mt-16 bg-[#0F1551] py-24 text-[#F7F6F2] lg:py-32"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-14 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
-      
         <div data-reveal-item className="lg:sticky lg:top-32 lg:self-start">
           {" "}
           <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFB5B0]">
@@ -182,7 +181,6 @@ export default function ServiceQuote() {
           </p>
         </div>
 
-        {/* Quote form */}
         <div className="bg-[#F7F6F2] p-6 text-[#0F1551] sm:p-9 lg:p-10">
           <div className="flex items-start gap-4 border-b border-[#0F1551]/15 pb-7">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#E4002B] text-white">
@@ -328,7 +326,7 @@ export default function ServiceQuote() {
                 ? undefined
                 : "Enter your project and the materials or services you need first."
             }
-            className={`mt-8 inline-flex w-full items-center justify-center gap-3 px-6 py-5 text-xs font-bold uppercase tracking-[0.14em] text-white transition ${
+            className={`rounded-full mt-10 inline-flex  w-full items-center justify-center gap-3 px-6 py-5 text-xs font-bold uppercase tracking-[0.14em] text-white transition ${
               ready
                 ? "bg-[#E4002B] hover:bg-[#0F1551]"
                 : "pointer-events-none bg-[#0F1551]/35"

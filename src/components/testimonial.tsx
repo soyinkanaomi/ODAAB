@@ -2,45 +2,14 @@ import { Quote, Star, ArrowUpRight } from "lucide-react";
 
 type Testimonial = {
   quote: string;
-  name?: string;
+  name: string;
   role: string;
   area: string;
   rating?: number;
 };
 
+// Add genuine customer reviews here when available.
 const TESTIMONIALS: Testimonial[] = [];
-
-const PREVIEW: Testimonial[] = [
-  {
-    quote: "A real customer's words will appear here, shown large.",
-    name: "Customer name",
-    role: "Customer type",
-    area: "Area",
-    rating: 5,
-  },
-  {
-    quote: "A second real review will appear here.",
-    name: "Customer name",
-    role: "Customer type",
-    area: "Area",
-    rating: 5,
-  },
-  {
-    quote: "A third real review will appear here.",
-    name: "Customer name",
-    role: "Customer type",
-    area: "Area",
-    rating: 5,
-  },
-];
-
-const initials = (name: string) =>
-  name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join("");
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -68,40 +37,44 @@ function Author({
   testimonial: Testimonial;
   featured?: boolean;
 }) {
+  const initials = testimonial.name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+
   return (
     <figcaption
       className={`flex items-center gap-4 border-t pt-5 ${
         featured ? "border-white/15" : "border-[#0F1551]/10"
       }`}
     >
-      {testimonial.name && (
-        <span
-          aria-hidden="true"
-          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-            featured ? "bg-[#FFB5B0] text-[#0F1551]" : "bg-[#0F1551] text-white"
-          }`}
-        >
-          {initials(testimonial.name)}
-        </span>
-      )}
+      <span
+        aria-hidden="true"
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+          featured ? "bg-[#FFB5B0] text-[#0F1551]" : "bg-[#0F1551] text-white"
+        }`}
+      >
+        {initials}
+      </span>
 
       <span>
-        {testimonial.name && (
-          <span
-            className={`block text-sm font-bold ${
-              featured ? "text-white" : "text-[#0F1551]"
-            }`}
-          >
-            {testimonial.name}
-          </span>
-        )}
+        <span
+          className={`block text-sm font-bold ${
+            featured ? "text-white" : "text-[#0F1551]"
+          }`}
+        >
+          {testimonial.name}
+        </span>
 
         <span
           className={`mt-1 block text-[9px] font-semibold uppercase tracking-[0.16em] ${
             featured ? "text-white/50" : "text-[#0F1551]/45"
           }`}
         >
-          {testimonial.role} <span className="mx-1 text-[#E4002B]">/</span>{" "}
+          {testimonial.role}
+          <span className="mx-1 text-[#E4002B]">/</span>
           {testimonial.area}
         </span>
       </span>
@@ -110,12 +83,7 @@ function Author({
 }
 
 export default function Testimonials() {
-  const isPreview = TESTIMONIALS.length === 0;
-  const items = isPreview ? (import.meta.env.DEV ? PREVIEW : []) : TESTIMONIALS;
-
-  if (items.length === 0) return null;
-
-  const [featured, ...rest] = items;
+  const hasReviews = TESTIMONIALS.length > 0;
 
   return (
     <section
@@ -123,9 +91,8 @@ export default function Testimonials() {
       className="scroll-mt-16 overflow-hidden bg-[#F7F6F2] py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Section heading */}
         <div className="flex flex-col justify-between gap-8 border-b border-[#0F1551]/10 pb-10 lg:flex-row lg:items-end">
-          <div data-reveal-item>
+          <div>
             <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E4002B]">
               <span className="h-px w-9 bg-[#E4002B]" />
               Client experiences
@@ -140,95 +107,73 @@ export default function Testimonials() {
             </h2>
           </div>
 
-          <p
-            data-reveal-item
-            className="max-w-xs text-sm leading-7 text-[#0F1551]/60"
-          >
+          <p className="max-w-xs text-sm leading-7 text-[#0F1551]/60">
             The relationships we build matter just as much as the materials we
-            supply. Here's what our customers have to say.
+            supply. Every project is an opportunity to earn trust.
           </p>
         </div>
 
-        {isPreview && (
-          <p
-            data-reveal-item
-            className="mt-6 inline-flex items-center gap-2 border border-[#E4002B]/20 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.15em] text-[#E4002B]"
-          >
-            Preview content · Replace with real reviews
-          </p>
-        )}
+        {hasReviews ? (
+          <>
+            <div className="mt-10 grid gap-5 lg:grid-cols-5">
+              {TESTIMONIALS.map((testimonial, index) => (
+                <figure
+                  key={`${testimonial.name}-${index}`}
+                  className={`flex min-h-[300px] flex-col justify-between p-8 ${
+                    index === 0
+                      ? "bg-[#0F1551] text-white lg:col-span-3"
+                      : "border border-[#0F1551]/10 bg-white lg:col-span-2"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      {testimonial.rating && (
+                        <Stars rating={testimonial.rating} />
+                      )}
+                      <Quote
+                        size={30}
+                        className={
+                          index === 0 ? "text-[#FFB5B0]" : "text-[#E4002B]"
+                        }
+                      />
+                    </div>
 
-        {/* Reviews */}
-        <div className="mt-10 grid gap-5 lg:grid-cols-5">
-          {/* Featured review */}
-          <figure
-            data-reveal-item
-            className="relative flex min-h-[410px] flex-col overflow-hidden bg-[#0F1551] p-8 text-white sm:p-10 lg:col-span-3"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-28 -right-24 h-80 w-80 rounded-full border border-white/10"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-20 -right-16 h-64 w-64 rounded-full border border-[#FFB5B0]/15"
-            />
-
-            <div className="relative flex flex-1 flex-col">
-              <div className="flex items-center justify-between">
-                {featured.rating && <Stars rating={featured.rating} />}
-                <Quote
-                  size={42}
-                  strokeWidth={1}
-                  className="text-[#FFB5B0]/60"
-                  aria-hidden="true"
-                />
-              </div>
-
-              <blockquote className="my-auto py-12 font-serif text-2xl leading-relaxed sm:text-3xl lg:text-4xl">
-                “{featured.quote}”
-              </blockquote>
-
-              <Author testimonial={featured} featured />
-            </div>
-          </figure>
-
-          {/* Supporting reviews */}
-          <div className="flex flex-col gap-5 lg:col-span-2">
-            {rest.map((testimonial, index) => (
-              <figure
-                key={`${testimonial.name ?? "review"}-${index}`}
-                data-reveal-item
-                className="flex flex-1 flex-col justify-between border border-[#0F1551]/10 bg-white p-7 transition-colors duration-300 hover:border-[#E4002B]/40 sm:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    {testimonial.rating && (
-                      <Stars rating={testimonial.rating} />
-                    )}
-                    <span className="text-[10px] font-semibold tracking-[0.2em] text-[#0F1551]/30">
-                      0{index + 2}
-                    </span>
+                    <blockquote
+                      className={`mt-8 font-serif leading-relaxed ${
+                        index === 0
+                          ? "text-2xl sm:text-3xl"
+                          : "text-xl text-[#0F1551]"
+                      }`}
+                    >
+                      “{testimonial.quote}”
+                    </blockquote>
                   </div>
 
-                  <blockquote className="mt-7 font-serif text-xl leading-relaxed text-[#0F1551] sm:text-2xl">
-                    “{testimonial.quote}”
-                  </blockquote>
-                </div>
+                  <div className="mt-8">
+                    <Author testimonial={testimonial} featured={index === 0} />
+                  </div>
+                </figure>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="mt-10 rounded-3xl border border-[#0F1551]/10 bg-white px-7 py-12 text-center sm:px-12">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FFB5B0]/30 text-[#E4002B]">
+              <Quote size={26} />
+            </div>
 
-                <div className="mt-8">
-                  <Author testimonial={testimonial} />
-                </div>
-              </figure>
-            ))}
+            <h3 className="mt-6 text-xl font-bold text-[#0F1551] sm:text-2xl">
+              Your experience matters to us.
+            </h3>
+
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-[#0F1551]/60">
+              We look forward to sharing genuine experiences from our customers
+              and the projects we've helped bring to life.
+            </p>
           </div>
-        </div>
+        )}
 
-        {/* Bottom link */}
-        <div
-          data-reveal-item
-          className="mt-10 flex flex-col justify-between gap-5 border-t border-[#0F1551]/10 pt-7 sm:flex-row sm:items-center"
-        >
+        <div className="mt-10 flex flex-col justify-between gap-5 border-t border-[#0F1551]/10 pt-7 sm:flex-row sm:items-center">
           <p className="text-xs text-[#0F1551]/50">
             Every project is an opportunity to earn trust.
           </p>

@@ -26,7 +26,6 @@ export default function WhyChooseUs() {
   return (
     <section id="why" className="scroll-mt-16 bg-[#F7F6F2] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Heading */}
         <div className="grid gap-8 border-b border-[#0F1551]/15 pb-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div data-reveal-item>
             <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E4002B]">

@@ -4,7 +4,6 @@ export function useReveal() {
   useLayoutEffect(() => {
     const targets = new Set<HTMLElement>();
 
-    // 1. Elements that should reveal individually
     document
       .querySelectorAll<HTMLElement>("[data-reveal-item]")
       .forEach((element) => {
@@ -12,7 +11,6 @@ export function useReveal() {
         targets.add(element);
       });
 
-    // 2. Children that should reveal one after another
     document
       .querySelectorAll<HTMLElement>("[data-reveal-stagger]")
       .forEach((group) => {
@@ -30,7 +28,6 @@ export function useReveal() {
         });
       });
 
-    // 3. Special OurStory panel
     document
       .querySelectorAll<HTMLElement>("[data-story-reveal]")
       .forEach((element) => {
@@ -38,7 +35,6 @@ export function useReveal() {
         targets.add(element);
       });
 
-    // Watch elements and reveal them when they enter the screen
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -59,7 +55,6 @@ export function useReveal() {
       observer.observe(element);
     });
 
-    // Clean up when the component using this hook unmounts
     return () => {
       observer.disconnect();
 

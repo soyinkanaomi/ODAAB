@@ -6,9 +6,6 @@ html {
   scroll-padding-top: 5rem;
 }
 
-/* --------------------------------
-   HERO ENTRANCE ANIMATIONS
---------------------------------- */
 
 @keyframes rise {
   from {
@@ -38,9 +35,7 @@ html {
   animation-delay: 0.4s;
 }
 
-/* --------------------------------
-   SCROLL REVEAL ANIMATIONS
---------------------------------- */
+
 
 [data-reveal] {
   opacity: 0;
@@ -57,9 +52,7 @@ html {
   transform: translate3d(0, 0, 0);
 }
 
-/* --------------------------------
-   FLOATING DECORATIVE ELEMENTS
---------------------------------- */
+
 
 @keyframes drift {
   0%,
@@ -76,9 +69,7 @@ html {
   animation: drift 9s ease-in-out infinite;
 }
 
-/* --------------------------------
-   ACCESSIBILITY
---------------------------------- */
+
 
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -39,12 +39,12 @@ export default function Faq() {
   return (
     <section id="faq" className="scroll-mt-16 bg-[#F7F6F2] py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10">
-        <div data-reveal-item className="lg:sticky lg:top-32 lg:self-start">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          {" "}
           <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E4002B]">
             <span className="h-px w-9 bg-[#E4002B]" />
             Good to know
           </p>
-
           <h2 className="mt-7 max-w-md text-5xl font-black leading-[1.02] tracking-tight text-[#0F1551] sm:text-6xl">
             Questions,
             <br />
@@ -52,28 +52,26 @@ export default function Faq() {
               answered.
             </span>
           </h2>
-
           <p className="mt-7 max-w-sm text-sm leading-8 text-[#0F1551]/65">
             From material prices to delivery around Lagos, here's what you might
             want to know before getting started with ODAAB.
           </p>
-
           <a
             href={waLink("Hello ODAAB, I have a question about your services.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-9 inline-flex items-center gap-3 bg-[#0F1551] px-6 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#E4002B]"
+            className="group mt-9 inline-flex items-center gap-3 rounded-full bg-[#0F1551] px-7 py-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-[#E4002B] hover:shadow-lg hover:shadow-[#E4002B]/20"
           >
             <MessageCircle size={17} aria-hidden="true" />
             Ask us on WhatsApp
           </a>
-
           <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0F1551]/35">
             ODAAB Business Ventures · Lagos
           </p>
         </div>
 
-        <div data-reveal-stagger className="border-t border-[#0F1551]/20">
+        <div className="border-t border-[#0F1551]/20">
+          {" "}
           {QUESTIONS.map((item, i) => {
             const isOpen = open === i;
 
@@ -81,7 +79,7 @@ export default function Faq() {
               <article
                 key={item.q}
                 className={`border-b border-[#0F1551]/20 transition-colors duration-300 ${
-                  isOpen ? "bg-white/65" : ""
+                  isOpen ? "bg-white/70" : ""
                 }`}
               >
                 <h3>
@@ -91,7 +89,7 @@ export default function Faq() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
-                    className="flex w-full items-center gap-4 px-4 py-6 text-left sm:px-6 sm:py-7"
+                    className="flex w-full items-center gap-4 rounded-2xl px-4 py-6 text-left transition-colors duration-300 hover:bg-white/60 sm:px-6 sm:py-7"
                   >
                     <span className="w-8 shrink-0 font-serif text-sm italic text-[#E4002B]">
                       {String(i + 1).padStart(2, "0")}
@@ -103,7 +101,7 @@ export default function Faq() {
 
                     <span
                       aria-hidden="true"
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
                         isOpen
                           ? "border-[#E4002B] bg-[#E4002B] text-white"
                           : "border-[#0F1551]/20 text-[#0F1551]"
@@ -119,12 +117,16 @@ export default function Faq() {
                   role="region"
                   aria-labelledby={`faq-button-${i}`}
                   aria-hidden={!isOpen}
-                  className={`grid transition-[grid-template-rows] duration-300 ${
+                  className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}
                 >
-                  <div className="overflow-hidden">
-                    <p className="max-w-2xl pb-7 pl-16 pr-6 text-sm leading-8 text-[#0F1551]/65 sm:pl-20">
+                  <div className="min-h-0 overflow-hidden">
+                    <p
+                      className={`max-w-2xl pb-7 pl-16 pr-6 text-sm leading-8 text-[#0F1551]/75 sm:pl-20 ${
+                        isOpen ? "visible" : "invisible"
+                      }`}
+                    >
                       {item.a}
                     </p>
                   </div>

@@ -11,7 +11,7 @@ const STEP =
 
 type Props = {
   product: Product;
-  inNote: number; // how many lines of this product are on the note
+  inNote: number;
   onAdd: (variant: string, unit: string, qty: number) => void;
 };
 

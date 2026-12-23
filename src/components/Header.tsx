@@ -10,13 +10,16 @@ export default function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
     const ids = ["home", ...NAV_LINKS.map((l) => l.href.slice(1))];
+
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -30,7 +33,8 @@ export default function Header() {
       { rootMargin: "-45% 0px -50% 0px" },
     );
 
-    sections.forEach((s) => observer.observe(s));
+    sections.forEach((section) => observer.observe(section));
+
     return () => observer.disconnect();
   }, []);
 
@@ -44,9 +48,11 @@ export default function Header() {
         <span className="hidden sm:inline">
           Building better in Badagry, one project at a time
         </span>
+
         <span className="mx-3 hidden sm:inline" aria-hidden="true">
           ·
         </span>
+
         <span>Delivery within Lagos only</span>
       </div>
 
@@ -73,18 +79,20 @@ export default function Header() {
               className="hidden items-center gap-8 font-semibold lg:flex"
               aria-label="Main"
             >
-              {NAV_LINKS.map((l) => {
-                const isActive = active === l.href.slice(1);
+              {NAV_LINKS.map((link) => {
+                const isActive = active === link.href.slice(1);
+
                 return (
                   <a
-                    key={l.href}
-                    href={l.href}
+                    key={link.href}
+                    href={link.href}
                     aria-current={isActive ? "true" : undefined}
                     className={`relative py-1 transition-colors hover:text-[#14145F] ${
                       isActive ? "text-[#14145F]" : "text-[#4A4C6A]"
                     }`}
                   >
-                    {l.label}
+                    {link.label}
+
                     <span
                       aria-hidden="true"
                       className={`absolute inset-x-0 -bottom-1 h-0.5 origin-left rounded-full bg-[#E4002B] transition-transform duration-300 ${
@@ -97,19 +105,21 @@ export default function Header() {
             </nav>
 
             <div className="flex items-center gap-2">
+              {/* Desktop WhatsApp button only */}
               <a
                 href={waLink("Hello ODAAB, I'd like to get a quote.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#E4002B] px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-[#E4002B]/25 transition hover:bg-[#c40025] active:scale-95 sm:px-5"
+                className="hidden lg:inline-flex items-center gap-2 rounded-full bg-[#E4002B] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#E4002B]/25 transition hover:bg-[#c40025] active:scale-95"
               >
                 <MessageCircle size={16} aria-hidden="true" />
                 WhatsApp us
               </a>
+
               <button
                 type="button"
-                onClick={() => setMenuOpen((o) => !o)}
-                className="rounded-full p-2 text-[#14145F] lg:hidden"
+                onClick={() => setMenuOpen((open) => !open)}
+                className="rounded-full p-2 text-[#14145F] transition hover:bg-[#F7F6F2] lg:hidden"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
@@ -125,12 +135,13 @@ export default function Header() {
               className="border-t border-[#E8E6E0] px-5 pb-4 pt-2 font-semibold lg:hidden"
               aria-label="Mobile"
             >
-              {NAV_LINKS.map((l) => {
-                const isActive = active === l.href.slice(1);
+              {NAV_LINKS.map((link) => {
+                const isActive = active === link.href.slice(1);
+
                 return (
                   <a
-                    key={l.href}
-                    href={l.href}
+                    key={link.href}
+                    href={link.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? "true" : undefined}
                     className={`block border-l-2 py-3 pl-4 ${
@@ -139,7 +150,7 @@ export default function Header() {
                         : "border-transparent text-[#4A4C6A]"
                     }`}
                   >
-                    {l.label}
+                    {link.label}
                   </a>
                 );
               })}

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
-// Each statement gets about 80% of a screen of scrolling.
-// Lower this number to make the section shorter.
+
 const SCROLL_PER_STATEMENT_SVH = 80;
 
 const STATEMENTS = [
@@ -34,7 +33,6 @@ const STATEMENTS = [
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// Words light up one by one as --q (progress through the current statement) grows
 function Caption({ text }: { text: string }) {
   const words = text.split(" ");
   return (
@@ -116,7 +114,6 @@ export default function ScrollStatement() {
     };
   }, [reduced]);
 
-  // Reduced motion: no pinning, everything visible and stacked
   if (reduced) {
     return (
       <section
@@ -150,7 +147,7 @@ export default function ScrollStatement() {
         height: `calc(100svh + ${STATEMENTS.length * SCROLL_PER_STATEMENT_SVH}svh)`,
       }}
     >
-      {/* Screen readers get the full text, the animated layers are decoration */}
+    
       <ul className="sr-only">
         {STATEMENTS.map((s) => (
           <li key={s.n}>
@@ -186,8 +183,7 @@ export default function ScrollStatement() {
           return (
             <div
               key={s.n}
-              // Finished statements stay fully lit while they fade out,
-              // upcoming ones stay dim. Only the active one follows the scroll.
+              
               style={
                 state === "active"
                   ? undefined

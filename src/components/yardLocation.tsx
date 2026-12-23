@@ -25,7 +25,6 @@ export default function YardLocation() {
   return (
     <section id="location" className="scroll-mt-16 bg-[#F7F6F2] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Section heading */}
         <div
           data-reveal-item
           className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end"
@@ -51,7 +50,6 @@ export default function YardLocation() {
           </p>
         </div>
 
-        {/* Map and information */}
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div
             data-reveal-item
@@ -125,7 +123,7 @@ export default function YardLocation() {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
                 href={`tel:+${CONFIG.whatsapp}`}
-                className="inline-flex items-center justify-center gap-3 bg-[#E4002B] px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#0F1551]"
+                className="inline-flex rounded-full items-center justify-center gap-3 bg-[#E4002B] px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#0F1551]"
               >
                 <Phone size={17} aria-hidden="true" />
                 Call {CONFIG.phoneDisplay}
@@ -135,7 +133,7 @@ export default function YardLocation() {
                 href={DIRECTIONS_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 border border-[#0F1551]/25 px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#0F1551] transition hover:bg-[#0F1551] hover:text-white"
+                className="inline-flex items-center rounded-full justify-center gap-3 border border-[#0F1551]/25 px-6 py-4 text-xs font-bold uppercase tracking-[0.12em] text-[#0F1551] transition hover:bg-[#0F1551] hover:text-white"
               >
                 <MapPin size={17} aria-hidden="true" />
                 Get directions
