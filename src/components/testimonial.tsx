@@ -1,4 +1,5 @@
 import { Quote, Star, ArrowUpRight } from "lucide-react";
+import { useReveal } from "../hooks/reveal";
 
 type Testimonial = {
   quote: string;
@@ -7,7 +8,6 @@ type Testimonial = {
   area: string;
   rating?: number;
 };
-
 
 const TESTIMONIALS: Testimonial[] = [
   {
@@ -19,6 +19,7 @@ const TESTIMONIALS: Testimonial[] = [
     rating: 5,
   },
 ];
+
 function Stars({ rating }: { rating: number }) {
   return (
     <div
@@ -93,6 +94,8 @@ function Author({
 export default function Testimonials() {
   const hasReviews = TESTIMONIALS.length > 0;
 
+  useReveal();
+
   return (
     <section
       id="reviews"
@@ -100,7 +103,7 @@ export default function Testimonials() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-8 border-b border-[#0F1551]/10 pb-10 lg:flex-row lg:items-end">
-          <div>
+          <div data-reveal-item>
             <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#E4002B]">
               <span className="h-px w-9 bg-[#E4002B]" />
               Client experiences
@@ -115,57 +118,63 @@ export default function Testimonials() {
             </h2>
           </div>
 
-          <p className="max-w-xs text-sm leading-7 text-[#0F1551]/60">
+          <p
+            data-reveal-item
+            className="max-w-xs text-sm leading-7 text-[#0F1551]/60"
+          >
             The relationships we build matter just as much as the materials we
             supply. Every project is an opportunity to earn trust.
           </p>
         </div>
 
         {hasReviews ? (
-          <>
-            <div className="mt-10 grid gap-5 lg:grid-cols-5">
-              {TESTIMONIALS.map((testimonial, index) => (
-                <figure
-                  key={`${testimonial.name}-${index}`}
-                  className={`flex min-h-[300px] flex-col justify-between p-8 ${
-                    index === 0
-                      ? "bg-[#0F1551] text-white lg:col-span-3"
-                      : "border border-[#0F1551]/10 bg-white lg:col-span-2"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      {testimonial.rating && (
-                        <Stars rating={testimonial.rating} />
-                      )}
-                      <Quote
-                        size={30}
-                        className={
-                          index === 0 ? "text-[#FFB5B0]" : "text-[#E4002B]"
-                        }
-                      />
-                    </div>
-
-                    <blockquote
-                      className={`mt-8 font-serif leading-relaxed ${
-                        index === 0
-                          ? "text-2xl sm:text-3xl"
-                          : "text-xl text-[#0F1551]"
-                      }`}
-                    >
-                      “{testimonial.quote}”
-                    </blockquote>
+          <div className="mt-10 grid gap-5 lg:grid-cols-5">
+            {TESTIMONIALS.map((testimonial, index) => (
+              <figure
+                key={`${testimonial.name}-${index}`}
+                data-reveal-item
+                className={`flex min-h-[300px] flex-col justify-between p-8 ${
+                  index === 0
+                    ? "bg-[#0F1551] text-white lg:col-span-3"
+                    : "border border-[#0F1551]/10 bg-white lg:col-span-2"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    {testimonial.rating && (
+                      <Stars rating={testimonial.rating} />
+                    )}
+                    <Quote
+                      size={30}
+                      aria-hidden="true"
+                      className={
+                        index === 0 ? "text-[#FFB5B0]" : "text-[#E4002B]"
+                      }
+                    />
                   </div>
 
-                  <div className="mt-8">
-                    <Author testimonial={testimonial} featured={index === 0} />
-                  </div>
-                </figure>
-              ))}
-            </div>
-          </>
+                  <blockquote
+                    className={`mt-8 font-serif leading-relaxed ${
+                      index === 0
+                        ? "text-2xl sm:text-3xl"
+                        : "text-xl text-[#0F1551]"
+                    }`}
+                  >
+                    “{testimonial.quote}”
+                  </blockquote>
+                </div>
+
+                <div className="mt-8">
+                  <Author testimonial={testimonial} featured={index === 0} />
+                </div>
+              </figure>
+            ))}
+          </div>
         ) : (
-          <div className="mt-10 rounded-3xl border border-[#0F1551]/10 bg-white px-7 py-12 text-center sm:px-12">
+          <div
+            data-reveal-item
+            className="mt-10 rounded-3xl border border-[#0F1551]/10 bg-white px-7 py-12 text-center sm:px-12"
+          >
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FFB5B0]/30 text-[#E4002B]">
               <Quote size={26} />
             </div>
@@ -181,7 +190,10 @@ export default function Testimonials() {
           </div>
         )}
 
-        <div className="mt-10 flex flex-col justify-between gap-5 border-t border-[#0F1551]/10 pt-7 sm:flex-row sm:items-center">
+        <div
+          data-reveal-item
+          className="mt-10 flex flex-col justify-between gap-5 border-t border-[#0F1551]/10 pt-7 sm:flex-row sm:items-center"
+        >
           <p className="text-xs text-[#0F1551]/50">
             Every project is an opportunity to earn trust.
           </p>
