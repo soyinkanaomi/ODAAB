@@ -12,7 +12,7 @@ const INFO = [
   {
     icon: Clock,
     label: "Opening hours",
-    text: HOURS || "Please call ahead to confirm opening hours.",
+    text: HOURS || " Mon-Sat 8am-6pm ",
   },
   {
     icon: Truck,
